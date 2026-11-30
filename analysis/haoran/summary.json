@@ -1,0 +1,125 @@
+{
+  "pipeline_version": "1.0.0",
+  "quarters": [
+    "2022Q1",
+    "2022Q2",
+    "2022Q3",
+    "2022Q4",
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4"
+  ],
+  "loans": 2512503,
+  "by_cohort": [
+    {
+      "origination_cohort": "2022Q1",
+      "loans": 583706,
+      "early_delinquency_1": 3379,
+      "early_delinquency_0": 556824,
+      "unknown_outcome": 23503,
+      "model_complete_cases": 560028,
+      "full_12_month_history": 560092
+    },
+    {
+      "origination_cohort": "2022Q2",
+      "loans": 437886,
+      "early_delinquency_1": 3107,
+      "early_delinquency_0": 412097,
+      "unknown_outcome": 22682,
+      "model_complete_cases": 415070,
+      "full_12_month_history": 415038
+    },
+    {
+      "origination_cohort": "2022Q3",
+      "loans": 336780,
+      "early_delinquency_1": 2656,
+      "early_delinquency_0": 318480,
+      "unknown_outcome": 15644,
+      "model_complete_cases": 321030,
+      "full_12_month_history": 320962
+    },
+    {
+      "origination_cohort": "2022Q4",
+      "loans": 222381,
+      "early_delinquency_1": 1673,
+      "early_delinquency_0": 207026,
+      "unknown_outcome": 13682,
+      "model_complete_cases": 208589,
+      "full_12_month_history": 208597
+    },
+    {
+      "origination_cohort": "2023Q1",
+      "loans": 186034,
+      "early_delinquency_1": 1268,
+      "early_delinquency_0": 175039,
+      "unknown_outcome": 9727,
+      "model_complete_cases": 176250,
+      "full_12_month_history": 176225
+    },
+    {
+      "origination_cohort": "2023Q2",
+      "loans": 276113,
+      "early_delinquency_1": 1469,
+      "early_delinquency_0": 261175,
+      "unknown_outcome": 13469,
+      "model_complete_cases": 262562,
+      "full_12_month_history": 262542
+    },
+    {
+      "origination_cohort": "2023Q3",
+      "loans": 262614,
+      "early_delinquency_1": 1519,
+      "early_delinquency_0": 244662,
+      "unknown_outcome": 16433,
+      "model_complete_cases": 246101,
+      "full_12_month_history": 246073
+    },
+    {
+      "origination_cohort": "2023Q4",
+      "loans": 206989,
+      "early_delinquency_1": 1244,
+      "early_delinquency_0": 178126,
+      "unknown_outcome": 27619,
+      "model_complete_cases": 179317,
+      "full_12_month_history": 179270
+    }
+  ],
+  "outcome_status": [
+    {
+      "outcome_status": "incomplete_followup_early_payoff",
+      "loans": 106917
+    },
+    {
+      "outcome_status": "incomplete_followup_other_termination",
+      "loans": 7440
+    },
+    {
+      "outcome_status": "incomplete_monthly_followup",
+      "loans": 28401
+    },
+    {
+      "outcome_status": "observed_90plus",
+      "loans": 16315
+    },
+    {
+      "outcome_status": "observed_no_90plus_full_12_months",
+      "loans": 2353429
+    },
+    {
+      "outcome_status": "reo_without_confirmed_90plus",
+      "loans": 1
+    }
+  ],
+  "missing_covariates": {
+    "credit_score": 643,
+    "dti": 297,
+    "ltv": 0,
+    "cltv": 0,
+    "interest_rate": 0,
+    "original_loan_amount": 0,
+    "occupancy_status": 0,
+    "property_type": 0,
+    "loan_purpose": 0
+  }
+}
