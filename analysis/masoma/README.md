@@ -118,16 +118,13 @@ Main R packages:
 
 ### Instructions
 
-1. Obtain or build the cleaned loan-level Parquet dataset following the instructions in `analysis/haoran/`.
-2. Ensure the dataset is accessible through the data path specified in `Modeling.qmd`.
-3. Open `Modeling.qmd` in RStudio.
-4. Click **Render** to execute the analysis and generate the PDF.
-
-Alternatively, from the repository root, run:
+From the repository root, run the following command. The report uses the [committed cleaned Parquet](../haoran/data/clean/loans_one_row_per_loan.parquet) by default. You can also open `Modeling.qmd` in RStudio and click **Render**.
 
 ```bash
 quarto render analysis/masoma/Modeling.qmd
 ```
+
+To rebuild the Parquet during the render, install DuckDB 2.0.1 and PyArrow 26.0.1 in Python 3.12, then set `IDS702_RAW_DIR` to the absolute directory containing the eight `orig_YYYYQn.txt` / `perf_YYYYQn.txt` pairs. Set `IDS702_PYTHON` to the Python executable if it differs from `python3`. The hidden Python section builds and validates a temporary dataset. The R analysis reads that dataset in the same render.
 
 The analysis uses more than two million mortgage observations, so rendering may require substantial memory and computation.
 
