@@ -1,7 +1,7 @@
 ---
 title: "Early Mortgage Delinquency and Credit Risk"
 subtitle: "Haoran Wang, Laura Perkins, Masoma Shoayb | IDS 702 Final Project"
-date: "2026-12-02"
+date: "2026-12-07"
 date-format: "[Draft — ]MMMM D, YYYY"
 format:
   pdf:
@@ -575,34 +575,30 @@ continuous_variables <- c(
   "original_loan_amount"
 )
 
-descriptive_stats <- bind_rows(
-  lapply(continuous_variables, function(var) {
-    
-    x <- analysis_data[[var]]
-    
-    tibble(
-      Variable = unname(predictor_labels[var]),
-      Mean = mean(x),
-      SD = sd(x),
-      Median = median(x),
-      Q1 = quantile(x, 0.25),
-      Q3 = quantile(x, 0.75),
-      Minimum = min(x),
-      Maximum = max(x)
-    )
+# Compare the same complete-case loans used in the regression models.
+format_group <- function(status) {
+  in_group <- analysis_data$early_delinquency == status
+  rows <- lapply(continuous_variables, function(variable) {
+    values <- analysis_data[[variable]][in_group]
+    if (variable == "original_loan_amount") values <- values / 1000
+    format_values <- function(x) {
+      if (variable == "interest_rate") sprintf("%.3f", x) else
+        formatC(x, format = "f", digits = 1, big.mark = ",")
+    }
+    quartiles <- format_values(quantile(values, c(.25, .5, .75), names = FALSE))
+    tibble(Median_IQR = sprintf("%s [%s, %s]", quartiles[2], quartiles[1], quartiles[3]),
+           Mean_SD = sprintf("%s (%s)", format_values(mean(values)), format_values(sd(values))))
   })
-)
+  bind_rows(rows)
+}
+case_stats <- format_group(1)
+other_stats <- format_group(0)
+characteristics <- unname(predictor_labels[continuous_variables])
+characteristics[continuous_variables == "original_loan_amount"] <- "Loan amount (USD 1,000s)"
+grouped_stats <- tibble(Variable = characteristics, Case_median = case_stats$Median_IQR,
+                        Case_mean = case_stats$Mean_SD, Other_median = other_stats$Median_IQR,
+                        Other_mean = other_stats$Mean_SD)
 
-knitr::kable(
-  descriptive_stats,
-  digits = 2,
-  col.names = c(
-    "Variable", "Mean", "SD", "Median",
-    "Q1", "Q3", "Min", "Max"
-  )
-)
-
-descriptive_stats
 ```
 
 ```{r}
@@ -630,6 +626,8 @@ credit_score_summary <- analysis_data |>
 knitr::kable(credit_score_summary, digits = 2)
 
 credit_score_summary
+case_score <- credit_score_summary$Mean[credit_score_summary$Outcome == "Early delinquency"]
+other_score <- credit_score_summary$Mean[credit_score_summary$Outcome == "No early delinquency"]
 ```
 
 ```{r}
@@ -1654,7 +1652,7 @@ For comparable loans with a score of 650, estimated risk was `r fmt_pct(prob_at(
 
 Serious mortgage delinquency is tracked by the Consumer Financial Protection Bureau \[1\]. Freddie Mac provides historical loan performance data for credit risk analysis \[2\]. Understanding which loans are more likely to fall behind can help lenders prioritize portfolio monitoring.
 
-**Observed results.** Among loans included in our analysis, `r fmt_n(sum(analysis_data$early_delinquency))` experienced early delinquency (`r fmt_pct(analysis_event_rate,3)`%). The unadjusted rate was higher in 2022 than in 2023 (@tbl-observed-cohorts).
+**Observed results.** Among loans included in our analysis, `r fmt_n(sum(analysis_data$early_delinquency))` experienced early delinquency (`r fmt_pct(analysis_event_rate,3)`%). The unadjusted rate was higher in 2022 than in 2023 (@tbl-observed-cohorts). Loans that reached 90 days overdue had an average credit score of `r round(case_score)` at origination, about `r round(other_score - case_score)` points below the average of `r round(other_score)` for the other loans. These averages describe the two groups before accounting for other loan characteristics.
 
 \begingroup
 \small
@@ -1713,16 +1711,26 @@ The source is Freddie Mac's Single-Family Loan-Level Dataset \[2,3\], pulled Nov
 report_table(sample_flow |> transmute(Stage, Retained = fmt_n(Loans), Excluded = fmt_n(Excluded)))
 ```
 
-**Descriptive results.** Average credit scores were 702.90 for loans with early delinquency and 745.86 for loans without it. Most scores were toward the higher end of the range. In both years, about 4% of loans with scores below 620 experienced early delinquency, compared with less than 0.2% at scores of 780 or higher. These comparisons do not yet account for other loan characteristics. @tbl-descriptive summarizes the numerical predictors.
+**Descriptive results.** @tbl-descriptive compares the five origination characteristics by observed first-year outcome. The median debt-to-income ratio was 42% for loans with early delinquency and 39% for those without it. Both groups had a median loan-to-value ratio of 80%. Most scores were toward the higher end of the range. In both years, about 4% of loans with scores below 620 experienced early delinquency, compared with less than 0.2% at scores of 780 or higher. These are unadjusted comparisons among the loans in the analytical sample.
 
 ```{r}
 #| label: tbl-descriptive
-#| tbl-cap: "Continuous loan characteristics in the analytical sample."
+#| tbl-cap: "Origination characteristics by first-year delinquency status in the analytical sample. Brackets give the 25th and 75th percentiles. Parentheses give the standard deviation."
+#| results: asis
 
-report_table(descriptive_stats |>
-  transmute(Variable, Median = fmt_n(round(Median, 2)),
-            `Q1 to Q3` = paste0(fmt_n(round(Q1,2)), " to ", fmt_n(round(Q3,2))),
-            Mean = fmt_n(round(Mean,2)), SD = fmt_n(round(SD,2))))
+tab <- knitr::kable(grouped_stats, format = "latex", booktabs = TRUE, linesep = "",
+                    row.names = FALSE, align = "lrrrr",
+                    col.names = c("Characteristic", "Median [Q1, Q3]", "Mean (SD)",
+                                  "Median [Q1, Q3]", "Mean (SD)"))
+group_header <- sprintf(
+  "& \\multicolumn{2}{c}{Early delinquency ($n$ = %s)} & \\multicolumn{2}{c}{No early delinquency ($n$ = %s)} \\\\\n\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}",
+  fmt_n(sum(analysis_data$early_delinquency == 1)),
+  fmt_n(sum(analysis_data$early_delinquency == 0)))
+tab_lines <- strsplit(as.character(tab), "\n", fixed = TRUE)[[1]]
+stopifnot(sum(tab_lines == "\\toprule") == 1)
+cat("\\begingroup\\small\\setlength{\\tabcolsep}{3pt}\n",
+    append(tab_lines, group_header, after = which(tab_lines == "\\toprule")),
+    "\\endgroup", sep = "\n")
 ```
 
 \clearpage
@@ -1745,7 +1753,7 @@ In M1, each 10-point increase in credit score was associated with 16.4% lower od
 
 **Initial interaction test.** We tested $H_0:\beta_3=0$ against $H_A:\beta_3\ne 0$ at the 5% significance level. The Wald test gave $z=-1.610$ ($p=0.107$). The likelihood ratio test comparing M2 and M3 gave $\chi^2(1)=2.594$ ($p=0.1073$). Both tests failed to reject the null hypothesis. There was insufficient evidence that the linear credit score slopes differed, but this does not prove they were equal.
 
-**Refined models.** The diagnostics in Section C supported allowing curved relationships with the log-odds. We used natural cubic splines with three degrees of freedom for each continuous predictor to account for the departures from linearity. We also added occupancy status, property type and loan purpose, as listed in the proposal. M4 has no interaction; M5 allows the credit score curve to differ by year. The other predictor relationships remain common to both years.
+**Refined models.** The diagnostics in Section C supported allowing curved relationships with the log-odds. For each continuous predictor, we used a natural cubic spline with three degrees of freedom. Three fitted terms work together to describe one smooth curve on the log-odds scale. Cubic pieces meet smoothly at two interior knots (the sample tertiles), and the tails are constrained to be linear beyond the boundary knots. A comparison between two credit scores therefore uses the difference between their fitted values on the curve. We also added occupancy status, property type and loan purpose, as listed in the proposal. M4 has no interaction; M5 allows the credit score curve to differ by year. The other predictor relationships remain common to both years.
 
 All models use the same loans. Supplemental Appendix A gives full estimates, standard errors, intervals and p-values (@tbl-final-coefficients, @tbl-refined-coefficients and @tbl-initial-coefficients). We interpret score comparisons rather than individual spline terms.
 
@@ -1782,6 +1790,53 @@ report_table(linearity_results |>
 **Influence and separation.** All initial models converged after eight iterations, with finite estimates and standard errors. In M2, maximum leverage was 0.000511 and maximum Cook's distance was 0.000648. About 16,300 loans exceeded the small $4/n$ Cook's distance screening threshold, but none exceeded 1. We did not automatically remove unusual observations. The final model also converged with finite estimates and standard errors and no reported boundary solution. The three categorical predictors had `r zero_event_cells` empty outcome cells when checked separately. These checks are not a formal test for separation. Leverage and Cook's distance were assessed for M2 only; the standard R influence functions did not run successfully for the refined model. Final-model influence therefore remains a limitation.
 
 **Refined interaction test.** The null hypothesis is that all three credit-score-by-year interaction coefficients equal zero. The alternative is that at least one differs from zero. The likelihood ratio test comparing M4 and M5 gave $\chi^2(3)=$ `r sprintf("%.3f", refined_lrt$Deviance[2])` ($p=$ `r sprintf("%.4f", interaction_p)`). We reject the null at 5%. Unlike M3, M5 tests differences in the credit score curves, not just linear slopes, and includes additional adjustment variables. We selected M5 because it has the lowest AIC (about 178,145). We cannot attribute the changed conclusion to any one model change. Since refinement was guided by the same data, the result should be checked in newer data before making policy changes.
+
+\clearpage
+
+### Checking the shape of each continuous predictor
+
+@fig-partial-residuals shows where the straight-line terms in M2 miss a pattern. The loan-amount panel shows the clearest bend: partial residuals lie above the fitted line for both small and large loans and below it for much of the middle range. Loan-to-value shows a similar departure near its extremes. The credit-score pattern follows its line more closely through the middle, with greater departures at the high-score end. These plots, together with @tbl-linearity-check, motivated allowing curved relationships in the refined models.
+
+```{r}
+#| label: fig-partial-residuals
+#| fig-cap: "Binned component-plus-working-residual plots for the initial adjusted logistic model (M2). Points show the mean partial residual within a predictor bin, weighted by the fitted binomial variance. Lines show the corresponding fitted linear term. Each term is centered at the predictor median."
+#| fig-width: 7.3
+#| fig-height: 5.1
+#| fig-pos: H
+
+# Work on the log-odds scale. Weighting limits the leverage of large working
+# residuals from individual rare events when summarizing a bin.
+p_m2 <- fitted(model2)
+w_m2 <- p_m2 * (1 - p_m2)
+r_work <- (analysis_data$early_delinquency - p_m2) / w_m2
+panel_labels <- c("Credit score (points)", "Loan-to-value (%)", "Debt-to-income (%)",
+                  "Interest rate (%)", "Loan amount (USD 1,000s)")
+partial_bins <- bind_rows(lapply(seq_along(linearity_variables), function(i) {
+  term <- linearity_variables[i]
+  z <- analysis_data[[term]]
+  component <- unname(coef(model2)[term]) * (z - median(z))
+  display_x <- switch(term, credit_score_10 = 700 + 10 * z,
+                      loan_amount_10000 = 10 * z, z)
+  cuts <- unique(quantile(z, seq(0, 1, .05), names = FALSE))
+  tibble(bin = cut(z, cuts, include.lowest = TRUE), x = display_x,
+         weight = w_m2, fitted_term = component, partial = component + r_work) |>
+    group_by(bin) |>
+    summarise(x = weighted.mean(x, weight),
+              reference = weighted.mean(fitted_term, weight),
+              partial = weighted.mean(partial, weight), .groups = "drop") |>
+    mutate(panel = panel_labels[i])
+}))
+partial_bins$panel <- factor(partial_bins$panel, levels = panel_labels)
+ggplot(partial_bins, aes(x = x)) +
+  geom_line(aes(y = reference), colour = "grey35", linewidth = .65) +
+  geom_point(aes(y = partial), colour = "#11627A", size = 1.8) +
+  facet_wrap(~ panel, scales = "free", ncol = 2) +
+  labs(x = NULL, y = "Centered partial residual (log-odds)") +
+  theme_minimal(base_size = 10) +
+  theme(panel.grid.minor = element_blank(), strip.text = element_text(face = "bold"))
+```
+
+Each point summarizes loans with similar values of the predictor shown. We grouped observations using twentieths of the predictor distribution and kept tied values together. A run of points above or below the line suggests curvature. Sparse events can also produce variation, especially toward the ends of the range.
 
 \clearpage
 
