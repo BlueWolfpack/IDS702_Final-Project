@@ -1,8 +1,8 @@
 ---
 title: "Early Mortgage Delinquency and Credit Risk"
 subtitle: "Haoran Wang, Laura Perkins, Masoma Shoayb | IDS 702 Final Project"
-date: "2026-12-07"
-date-format: "[Draft — ]MMMM D, YYYY"
+date: "2026-12-10"
+date-format: "MMMM D, YYYY"
 format:
   pdf:
     documentclass: article
