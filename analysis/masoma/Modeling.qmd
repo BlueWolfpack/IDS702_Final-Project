@@ -1676,21 +1676,69 @@ report_table(cohort_summary |>
 ```{r}
 #| label: fig-adjusted-probabilities
 #| fig-cap: "Estimated early delinquency falls with credit score in both cohorts. Shading shows pointwise 95% confidence intervals for comparable loan profiles."
-#| fig-width: 6.6
-#| fig-height: 3.1
-#| out-width: "92%"
+#| fig-width: 6
+#| fig-height: 3
+#| out-width: "72%"
 #| fig-pos: "H"
+#| fig-align: center
 
-main_probability_plot
+main_probability_plot +
+  labs(y = "Early delinquency risk") +
+  theme(
+    legend.position = "inside",
+    legend.position.inside = c(0.97, 0.95),
+    legend.justification = c(1, 1),
+    legend.direction = "vertical",
+    legend.background = element_rect(
+      fill = "white", colour = NA
+    )
+  )
 ```
 
 **How to read the figure.** We hold loan-to-value ratio, debt-to-income ratio, interest rate and loan amount at their medians (`r fmt_n(prediction_data$ltv[1])`%, `r fmt_n(prediction_data$dti[1])`%, `r fmt_n(prediction_data$interest_rate[1])`%, and USD `r fmt_n(prediction_data$loan_amount_10000[1]*10000)`, respectively), and occupancy, property type and purpose at their most common categories (`r profile_labels`). The shaded bands show pointwise 95% confidence intervals.
 
 We used logistic regression because a loan either experienced early delinquency or did not. Our final model allows the relationship with credit score to change across the score range and to differ by year, while accounting for the other loan characteristics. The statistical evidence supports a difference between years, but its practical importance depends on the size of the risk gap.
 
-## Recommended decisions
+```{r}
+#| label: credit-band-display
+#| results: asis
+#| echo: false
 
-Each quarter, the portfolio risk team should add the newly eligible origination cohort to its review. Within each credit-score band, report the share of loans with a known outcome that reached 90 days past due and show how many outcomes remain unresolved. If a band’s rate rises relative to earlier cohorts, examine differences in debt-to-income ratios, loan-to-value ratios and other loan characteristics. Check whether the pattern persists in newer cohorts before changing lending policy. Our analysis excludes loans with unresolved payment histories, including many early payoffs, and covers only Freddie Mac loans. It measures delinquency, not the amount of money lost by lenders.
+credit_band_results <- credit_group_summary |>
+  group_by(credit_group) |>
+  summarise(
+    Total_loans = sum(loans),
+    Cases = sum(events),
+    Rate = Cases / Total_loans,
+    .groups = "drop"
+  )
+
+cat(
+  knitr::kable(
+    credit_band_results |>
+      transmute(
+        `Credit score` = credit_group,
+        `Total loans` = fmt_n(Total_loans),
+        `Delinquency cases` = fmt_n(Cases),
+        `Observed rate` = scales::percent(
+          Rate, accuracy = 0.01
+        )
+      ),
+    format = "pipe",
+    align = "lrrr"
+  ),
+  sep = "\n"
+)
+
+cat("\n\n: Observed early delinquency by credit score group across both cohorts. {#tbl-credit-band-risk}\n\n")
+
+```
+
+Loans with credit scores below 620 had the highest observed delinquency rate (4.10%), while loans with scores between 660 and 699 accounted for the largest number of delinquency cases (4,721), representing approximately 29% of all cases. This suggests that lenders should consider both delinquency rates and the number of affected loans when prioritizing portfolio monitoring.
+
+## Recommended Decisions
+
+We recommend keeping current credit score requirements unchanged while introducing a one-quarter pilot program that provides additional outreach after a first missed payment for borrowers with credit scores between 660 and 699. This group accounted for approximately 29% of all observed early delinquency cases. The lender should compare the proportion of loans reaching 90 days overdue between the pilot group and a comparable group receiving usual servicing, with sufficient follow-up before deciding whether to expand the program. Although our findings support prioritizing this group for additional outreach, they do not establish the effectiveness of the intervention or justify stricter credit score requirements.
 
 \clearpage
 
