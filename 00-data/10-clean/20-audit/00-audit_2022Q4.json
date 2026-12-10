@@ -1,0 +1,243 @@
+{
+  "quarter": "2022Q4",
+  "pipeline_version": "1.0.0",
+  "origination_raw_rows": 222383,
+  "cohort_file_mismatches": [
+    {
+      "loan_id": "F22Q30303066",
+      "source_file_cohort": "2022Q4",
+      "origination_cohort": "2022Q3"
+    },
+    {
+      "loan_id": "F22Q30333929",
+      "source_file_cohort": "2022Q4",
+      "origination_cohort": "2022Q3"
+    }
+  ],
+  "origination_unique_loans": 222383,
+  "origination_duplicates_removed": 0,
+  "performance_rows": 8444465,
+  "performance_status_counts": [
+    {
+      "status_raw": "00",
+      "rows": 8253218
+    },
+    {
+      "status_raw": "01",
+      "rows": 97309
+    },
+    {
+      "status_raw": "02",
+      "rows": 26894
+    },
+    {
+      "status_raw": "03",
+      "rows": 13572
+    },
+    {
+      "status_raw": "04",
+      "rows": 10208
+    },
+    {
+      "status_raw": "05",
+      "rows": 8452
+    },
+    {
+      "status_raw": "06",
+      "rows": 5973
+    },
+    {
+      "status_raw": "07",
+      "rows": 4657
+    },
+    {
+      "status_raw": "08",
+      "rows": 3923
+    },
+    {
+      "status_raw": "09",
+      "rows": 3199
+    },
+    {
+      "status_raw": "10",
+      "rows": 2622
+    },
+    {
+      "status_raw": "11",
+      "rows": 2176
+    },
+    {
+      "status_raw": "12",
+      "rows": 1831
+    },
+    {
+      "status_raw": "13",
+      "rows": 1519
+    },
+    {
+      "status_raw": "14",
+      "rows": 1275
+    },
+    {
+      "status_raw": "15",
+      "rows": 1009
+    },
+    {
+      "status_raw": "16",
+      "rows": 845
+    },
+    {
+      "status_raw": "17",
+      "rows": 670
+    },
+    {
+      "status_raw": "18",
+      "rows": 556
+    },
+    {
+      "status_raw": "19",
+      "rows": 469
+    },
+    {
+      "status_raw": "20",
+      "rows": 405
+    },
+    {
+      "status_raw": "21",
+      "rows": 312
+    },
+    {
+      "status_raw": "22",
+      "rows": 249
+    },
+    {
+      "status_raw": "23",
+      "rows": 210
+    },
+    {
+      "status_raw": "24",
+      "rows": 170
+    },
+    {
+      "status_raw": "25",
+      "rows": 140
+    },
+    {
+      "status_raw": "26",
+      "rows": 110
+    },
+    {
+      "status_raw": "27",
+      "rows": 97
+    },
+    {
+      "status_raw": "28",
+      "rows": 85
+    },
+    {
+      "status_raw": "29",
+      "rows": 64
+    },
+    {
+      "status_raw": "30",
+      "rows": 45
+    },
+    {
+      "status_raw": "31",
+      "rows": 38
+    },
+    {
+      "status_raw": "32",
+      "rows": 38
+    },
+    {
+      "status_raw": "33",
+      "rows": 26
+    },
+    {
+      "status_raw": "34",
+      "rows": 20
+    },
+    {
+      "status_raw": "35",
+      "rows": 13
+    },
+    {
+      "status_raw": "36",
+      "rows": 10
+    },
+    {
+      "status_raw": "37",
+      "rows": 7
+    },
+    {
+      "status_raw": "38",
+      "rows": 3
+    },
+    {
+      "status_raw": "39",
+      "rows": 3
+    },
+    {
+      "status_raw": "40",
+      "rows": 1
+    },
+    {
+      "status_raw": "RA",
+      "rows": 2042
+    }
+  ],
+  "outcome_counts": [
+    {
+      "outcome_status": "incomplete_followup_early_payoff",
+      "early_delinquency": null,
+      "loans": 10358
+    },
+    {
+      "outcome_status": "incomplete_followup_other_termination",
+      "early_delinquency": null,
+      "loans": 948
+    },
+    {
+      "outcome_status": "incomplete_monthly_followup",
+      "early_delinquency": null,
+      "loans": 2376
+    },
+    {
+      "outcome_status": "observed_90plus",
+      "early_delinquency": 1,
+      "loans": 1673
+    },
+    {
+      "outcome_status": "observed_no_90plus_full_12_months",
+      "early_delinquency": 0,
+      "loans": 207028
+    }
+  ],
+  "missing_covariates": {
+    "credit_score": 86,
+    "dti": 34,
+    "ltv": 0,
+    "interest_rate": 0,
+    "original_loan_amount": 0,
+    "occupancy_status": 0,
+    "property_type": 0,
+    "loan_purpose": 0
+  },
+  "validation": {
+    "rows": 222383,
+    "unique_loans": 222383,
+    "positive_outside_window": 0,
+    "negative_without_complete_history": 0,
+    "too_many_window_months": 0,
+    "loans_with_conflicting_months": 0,
+    "loans_with_reported_age_disagreement": 24,
+    "loans_with_duplicate_month_rows": 0,
+    "loans_without_performance": 0,
+    "loans_with_invalid_period": 0,
+    "loans_without_valid_first_payment": 0,
+    "first_performance_period": "2022-10-01",
+    "last_performance_period": "2026-06-01"
+  },
+  "elapsed_seconds": 3.45
+}

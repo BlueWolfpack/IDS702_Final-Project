@@ -1,0 +1,58 @@
+[
+  {
+    "source_file_cohort": "2022Q1",
+    "sampled_loans": 160,
+    "raw_rows": null,
+    "errors": [],
+    "method": "Arrow CSV parsing; Python sets of months and status codes; independent of build SQL"
+  },
+  {
+    "source_file_cohort": "2022Q2",
+    "sampled_loans": 160,
+    "raw_rows": null,
+    "errors": [],
+    "method": "Arrow CSV parsing; Python sets of months and status codes; independent of build SQL"
+  },
+  {
+    "source_file_cohort": "2022Q3",
+    "sampled_loans": 160,
+    "raw_rows": null,
+    "errors": [],
+    "method": "Arrow CSV parsing; Python sets of months and status codes; independent of build SQL"
+  },
+  {
+    "source_file_cohort": "2022Q4",
+    "sampled_loans": 161,
+    "raw_rows": null,
+    "errors": [],
+    "method": "Arrow CSV parsing; Python sets of months and status codes; independent of build SQL"
+  },
+  {
+    "source_file_cohort": "2023Q1",
+    "sampled_loans": 161,
+    "raw_rows": null,
+    "errors": [],
+    "method": "Arrow CSV parsing; Python sets of months and status codes; independent of build SQL"
+  },
+  {
+    "source_file_cohort": "2023Q2",
+    "sampled_loans": 160,
+    "raw_rows": null,
+    "errors": [],
+    "method": "Arrow CSV parsing; Python sets of months and status codes; independent of build SQL"
+  },
+  {
+    "source_file_cohort": "2023Q3",
+    "sampled_loans": 160,
+    "raw_rows": null,
+    "errors": [],
+    "method": "Arrow CSV parsing; Python sets of months and status codes; independent of build SQL"
+  },
+  {
+    "source_file_cohort": "2023Q4",
+    "sampled_loans": 160,
+    "raw_rows": null,
+    "errors": [],
+    "method": "Arrow CSV parsing; Python sets of months and status codes; independent of build SQL"
+  }
+]

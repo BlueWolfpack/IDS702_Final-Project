@@ -1,0 +1,216 @@
+{
+  "quarter": "2023Q2",
+  "pipeline_version": "1.0.0",
+  "origination_raw_rows": 276113,
+  "cohort_file_mismatches": [],
+  "origination_unique_loans": 276113,
+  "origination_duplicates_removed": 0,
+  "performance_rows": 9257760,
+  "performance_status_counts": [
+    {
+      "status_raw": "00",
+      "rows": 9098679
+    },
+    {
+      "status_raw": "01",
+      "rows": 82397
+    },
+    {
+      "status_raw": "02",
+      "rows": 22080
+    },
+    {
+      "status_raw": "03",
+      "rows": 11229
+    },
+    {
+      "status_raw": "04",
+      "rows": 8334
+    },
+    {
+      "status_raw": "05",
+      "rows": 7095
+    },
+    {
+      "status_raw": "06",
+      "rows": 4877
+    },
+    {
+      "status_raw": "07",
+      "rows": 3759
+    },
+    {
+      "status_raw": "08",
+      "rows": 3164
+    },
+    {
+      "status_raw": "09",
+      "rows": 2589
+    },
+    {
+      "status_raw": "10",
+      "rows": 2121
+    },
+    {
+      "status_raw": "11",
+      "rows": 1758
+    },
+    {
+      "status_raw": "12",
+      "rows": 1491
+    },
+    {
+      "status_raw": "13",
+      "rows": 1266
+    },
+    {
+      "status_raw": "14",
+      "rows": 1076
+    },
+    {
+      "status_raw": "15",
+      "rows": 777
+    },
+    {
+      "status_raw": "16",
+      "rows": 655
+    },
+    {
+      "status_raw": "17",
+      "rows": 539
+    },
+    {
+      "status_raw": "18",
+      "rows": 424
+    },
+    {
+      "status_raw": "19",
+      "rows": 319
+    },
+    {
+      "status_raw": "20",
+      "rows": 255
+    },
+    {
+      "status_raw": "21",
+      "rows": 207
+    },
+    {
+      "status_raw": "22",
+      "rows": 176
+    },
+    {
+      "status_raw": "23",
+      "rows": 137
+    },
+    {
+      "status_raw": "24",
+      "rows": 118
+    },
+    {
+      "status_raw": "25",
+      "rows": 102
+    },
+    {
+      "status_raw": "26",
+      "rows": 74
+    },
+    {
+      "status_raw": "27",
+      "rows": 57
+    },
+    {
+      "status_raw": "28",
+      "rows": 51
+    },
+    {
+      "status_raw": "29",
+      "rows": 42
+    },
+    {
+      "status_raw": "30",
+      "rows": 34
+    },
+    {
+      "status_raw": "31",
+      "rows": 20
+    },
+    {
+      "status_raw": "32",
+      "rows": 21
+    },
+    {
+      "status_raw": "33",
+      "rows": 15
+    },
+    {
+      "status_raw": "34",
+      "rows": 8
+    },
+    {
+      "status_raw": "35",
+      "rows": 7
+    },
+    {
+      "status_raw": "36",
+      "rows": 3
+    },
+    {
+      "status_raw": "RA",
+      "rows": 1804
+    }
+  ],
+  "outcome_counts": [
+    {
+      "outcome_status": "incomplete_followup_early_payoff",
+      "early_delinquency": null,
+      "loans": 10622
+    },
+    {
+      "outcome_status": "incomplete_followup_other_termination",
+      "early_delinquency": null,
+      "loans": 574
+    },
+    {
+      "outcome_status": "incomplete_monthly_followup",
+      "early_delinquency": null,
+      "loans": 2273
+    },
+    {
+      "outcome_status": "observed_90plus",
+      "early_delinquency": 1,
+      "loans": 1469
+    },
+    {
+      "outcome_status": "observed_no_90plus_full_12_months",
+      "early_delinquency": 0,
+      "loans": 261175
+    }
+  ],
+  "missing_covariates": {
+    "credit_score": 83,
+    "dti": 13,
+    "ltv": 0,
+    "interest_rate": 0,
+    "original_loan_amount": 0,
+    "occupancy_status": 0,
+    "property_type": 0,
+    "loan_purpose": 0
+  },
+  "validation": {
+    "rows": 276113,
+    "unique_loans": 276113,
+    "positive_outside_window": 0,
+    "negative_without_complete_history": 0,
+    "too_many_window_months": 0,
+    "loans_with_conflicting_months": 0,
+    "loans_with_reported_age_disagreement": 20,
+    "loans_with_duplicate_month_rows": 0,
+    "loans_without_performance": 0,
+    "loans_with_invalid_period": 0,
+    "loans_without_valid_first_payment": 0,
+    "first_performance_period": "2023-04-01",
+    "last_performance_period": "2026-06-01"
+  },
+  "elapsed_seconds": 4.03
+}

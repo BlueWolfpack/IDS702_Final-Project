@@ -561,7 +561,6 @@ missing_summary |>
 ```
 
 ```{r}
-```{r}
 #| label: calc-tbl-descriptive-statistics
 #| include: false
 
@@ -1637,7 +1636,7 @@ report_table <- function(x, columns = names(x), digits = 3) {
 
 ## Executive summary
 
-We analyzed `r fmt_n(nrow(analysis_data))` Freddie Mac mortgages from all eight quarters of 2022 and 2023. We analyzed the association between credit score and the loan recipient falling 90 or more days behind during the first 12 scheduled payment months. Additionally, we determined whether this association differed by origination year. Our analysis found that borrowers with higher credit scores were associated with lower delinquency risk when controlling for other loan characteristics.
+We analyzed `r fmt_n(nrow(analysis_data))` Freddie Mac mortgages from all eight quarters of 2022 and 2023. We analyzed the association between credit score and the borrower falling 90 or more days behind during the first 12 scheduled payment months. Additionally, we determined whether this association differed by origination year. Our analysis found that borrowers with higher credit scores were associated with lower delinquency risk when controlling for other loan characteristics.
 
 We also found evidence that the relationship differed by year, with the 2023 cohort having lower risk than the 2022 cohort. For comparable loans with a score of 650, estimated risk was `r fmt_pct(prob_at("2022",650))`% in 2022 and `r fmt_pct(prob_at("2023",650))`% in 2023. At 750, it fell to `r fmt_pct(prob_at("2022",750))`% and `r fmt_pct(prob_at("2023",750))`%. We recommend a quarterly review of first-year delinquency by credit-score band and origination cohort as each cohort completes its first 12 scheduled payment months.
 
@@ -1646,6 +1645,7 @@ We also found evidence that the relationship differed by year, with the 2023 coh
 Serious mortgage delinquency is tracked by the Consumer Financial Protection Bureau \[1\]. Freddie Mac provides historical loan performance data for credit risk analysis \[2\]. Understanding which loans are more likely to fall behind can help lenders prioritize portfolio monitoring.
 
 **Observed results.** Among loans included in our analysis, `r fmt_n(sum(analysis_data$early_delinquency))` experienced early delinquency (`r fmt_pct(analysis_event_rate,3)`%). The unadjusted rate was higher in 2022 than in 2023 (@tbl-observed-cohorts). Loans that reached 90 days overdue had an average credit score of `r round(case_score)` at origination, about `r round(other_score - case_score)` points below the average of `r round(other_score)` for the other loans. These averages describe the two groups before accounting for other loan characteristics.
+
 \begingroup
 \small
 \setlength{\tabcolsep}{5pt}
@@ -1663,11 +1663,11 @@ report_table(cohort_summary |>
 
 ## The logistic model
 
-Logistic models take in predictors, and provides the probability of a binary outcome. Our model represents the probability of a loan experiencing early delinquency (the binary outcome) based on the credit score (predictor of interest), while controlling for loan-to-value ratio, debt-to-income ratio, interest rate, loan amount, occupancy status, property type, and loan purpose.
+Logistic models take in predictors, and provide the probability of a binary outcome. Our model represents the probability of a loan experiencing early delinquency (the binary outcome) based on the credit score (predictor of interest), while controlling for loan-to-value ratio, debt-to-income ratio, interest rate, loan amount, occupancy status, property type, and loan purpose.
 
 ## Credit score remains informative after adjustment
 
-@fig-adjusted-probabilities shows that increased credit scores lead to a decreased estimated delinquency in both years. For similar loans, the estimated risk is higher in 2022 throughout the entire range shown. At a score of 620, the gap is about `r sprintf("%.2f", pp_gap(620))` percentage points; at 800 it is about `r sprintf("%.2f", pp_gap(800))` percentage points. The difference between years is therefore more noticeable at lower scores. These are estimates for a fixed loan profile, not average risks for all loans in each year.
+@fig-adjusted-probabilities shows that higher credit scores are associated with lower estimated delinquency risk in both years. For similar loans, the estimated risk is higher in 2022 throughout the entire range shown. At a score of 620, the gap is about `r sprintf("%.2f", pp_gap(620))` percentage points; at 800 it is about `r sprintf("%.2f", pp_gap(800))` percentage points. The difference between years is therefore more noticeable at lower scores. These are estimates for a fixed loan profile, not average risks for all loans in each year.
 
 ```{r}
 #| label: fig-adjusted-probabilities
@@ -1691,7 +1691,7 @@ main_probability_plot +
   )
 ```
 
-**How to read the figure.** Curves represent how the estimated early delinquency risk changes based on credit score for 2022 (top, blue) and 2023 (bottom, orange). The model controlls for the variable seen in @tbl-reference-profile, with the control variable held at their respective "Value held fixed" entry.  The shaded bands show pointwise 95% confidence intervals.
+**How to read the figure.** Curves represent how the estimated early delinquency risk changes based on credit score for 2022 (top, blue) and 2023 (bottom, orange). The model controls for the variables in @tbl-reference-profile, with each held at their respective "Value held fixed" entry.  The shaded bands show pointwise 95% confidence intervals.
 
 ```{r}
 #| label: tbl-reference-profile
@@ -1719,7 +1719,7 @@ reference_profile <- tibble(
 report_table(reference_profile, columns = c("Characteristic", "Value held fixed"))
 ```
 
-The model provides statistical evidence for a difference between years for early delinquency, but its practical importance depends on the size of the risk gap. @credit-band-display breaks down the risk of early delinquency based
+The model provides statistical evidence for a difference in early delinquency between years, but its practical importance depends on the size of the risk gap. @tbl-credit-band-risk breaks down observed early delinquency by credit-score group.
 
 ```{r}
 #| label: credit-band-display
@@ -1753,12 +1753,11 @@ cat(
 )
 
 cat("\n\n: Observed early delinquency by credit score group across both cohorts. {#tbl-credit-band-risk}\n\n")
-
 ```
 
 Loans with credit scores below 620 had the highest observed delinquency rate (4.10%), while loans with scores between 660 and 699 accounted for the largest number of delinquency cases (4,721), representing approximately 29% of all cases. This suggests that lenders should consider both delinquency rates and the number of affected loans when prioritizing portfolio monitoring.
 
-## Recommended Decisions
+## Recommended decisions
 
 We recommend keeping current credit score requirements unchanged while introducing a one-quarter pilot program that provides additional outreach after a first missed payment for borrowers with credit scores between 660 and 699. This group accounted for approximately 29% of all observed early delinquency cases. The lender should compare the proportion of loans reaching 90 days overdue between the pilot group and a comparable group receiving usual servicing, with sufficient follow-up before deciding whether to expand the program. Although our findings support prioritizing this group for additional outreach, they do not establish the effectiveness of the intervention or justify stricter credit score requirements.
 

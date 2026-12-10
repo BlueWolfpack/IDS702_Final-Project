@@ -1,9 +1,29 @@
-00-data/00-raw/
-00-data/10-raw_txt_only/
-00-data/20-to_parquet/
+# ---- Python ----
+.venv/
 __pycache__/
-.quarto/
-*_files/
+*.pyc
+
+# ---- R / RStudio ----
+.Rproj.user/
 .Rhistory
 .RData
+.Ruserdata
+
+# ---- Quarto ----
+.quarto/
+*_files/
+
+# ---- OS ----
 .DS_Store
+Thumbs.db
+
+# ---- Data ----
+# Raw Freddie Mac files come from the team Google Drive and are never committed.
+00-data/raw/
+
+00-data/00-raw/
+
+# Build outputs: commit only the master dataset and the small audit files.
+00-data/10-clean/*
+!00-data/10-clean/20-audit/
+!00-data/10-clean/30-loans_one_row_per_loan.parquet
